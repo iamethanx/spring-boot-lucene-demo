@@ -57,10 +57,10 @@ public class IndexSearcherService {
 		
 		// sort
 		TopDocs lvDocs = lvSearcher.search(this.createQuery(pQo), 100, this.createSort(pQo));
-		int lvTotalHits = Math.toIntExact(lvDocs.totalHits);
+		int lvTotalHits = (int) lvDocs.totalHits.value;
 		for (int i = 0; i < lvTotalHits; i++) {
-			
-			Document doc = lvSearcher.doc(lvDocs.scoreDocs[i].doc);
+
+			Document doc = lvSearcher.storedFields().document(lvDocs.scoreDocs[i].doc);
 			
 			Test lvArticle = new Test();
 			lvArticle.setTitle(doc.get("title"));
