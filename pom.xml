@@ -14,14 +14,15 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>1.5.9.RELEASE</version>
+		<version>3.4.3</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<java.version>1.8</java.version>
+		<java.version>21</java.version>
+		<lucene.version>9.12.0</lucene.version>
 	</properties>
 
 	<dependencies>
@@ -31,8 +32,8 @@
 		</dependency>
 
 		<dependency>
-			<groupId> org.springframework.boot</groupId>
-			<artifactId> spring-boot-devtools</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
 			<optional>true</optional>
 		</dependency>
 
@@ -47,34 +48,34 @@
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
 			<artifactId>lucene-core</artifactId>
-			<version>7.2.0</version>
+			<version>${lucene.version}</version>
 		</dependency>
 
 		<!--一般分词器，适用于英文分词 -->
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
-			<artifactId>lucene-analyzers-common</artifactId>
-			<version>7.2.0</version>
+			<artifactId>lucene-analysis-common</artifactId>
+			<version>${lucene.version}</version>
 		</dependency>
 
 		<!--对分词索引查询解析 -->
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
 			<artifactId>lucene-queryparser</artifactId>
-			<version>7.2.0</version>
+			<version>${lucene.version}</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.apache.lucene/lucene-analyzers-smartcn -->
+		<!-- 中文分词器 -->
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
-			<artifactId>lucene-analyzers-smartcn</artifactId>
-			<version>7.2.0</version>
+			<artifactId>lucene-analysis-smartcn</artifactId>
+			<version>${lucene.version}</version>
 		</dependency>
 
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-lang3</artifactId>
-			<version>3.4</version>
+			<version>3.17.0</version>
 		</dependency>
 
 	</dependencies>
@@ -87,6 +88,5 @@
 			</plugin>
 		</plugins>
 	</build>
-
 
 </project>
